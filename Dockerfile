@@ -71,6 +71,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build,id=gobuildcache \
 FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 
 # Install dependencies.
+#   * busybox, busybox-binsh, ssl_client - patched BusyBox packages inherited from the base image
 #   * ca-certificates - required for https requests
 #   * tzdata - required for time zone operations
 #   * tini - proper signal handling for child processes
@@ -82,12 +83,15 @@ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5
 # When updating image version, make sure to re-check package availability and versions
 # for that specific alpine version you are updating to.
 RUN apk add --no-cache \
+    busybox=1.37.0-r32 \
+    busybox-binsh=1.37.0-r32 \
     ca-certificates=20261020-r0 \
     curl=8.23.0-r0 \
-    libcrypto3=3.5.9-r0 \
-    libssl3=3.5.9-r0 \
+    libcrypto3=3.5.10-r0 \
+    libssl3=3.5.10-r0 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
+    ssl_client=1.37.0-r32 \
     tini=0.19.0-r3 \
     tzdata=2026f-r0 \
     zlib=1.4-r0
