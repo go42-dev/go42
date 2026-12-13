@@ -68,7 +68,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build,id=gobuildcache \
 # This reduces resulting image size and potential security risks.
 # @warn dependabot will update image version automatically, but it will not update package versions.
 # @note Always pin the sha256 digest for the Alpine image to avoid accidental updates and potential security risks.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # Install dependencies.
 #   * ca-certificates - required for https requests
